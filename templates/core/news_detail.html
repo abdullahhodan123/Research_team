@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="hero__label">{{ post.published_at|date:"j M Y" }} · {{ post.author }}</p><h1>{{ post.title }}</h1></div></section>
+<section class="section"><div class="container narrow"><p class="lead">{{ post.excerpt }}</p><p>{{ post.content|linebreaks }}</p><p><a class="link-arrow" href="{% url 'core:news_list' %}">← All News</a></p></div></section>
+<section class="section section--light"><div class="container"><h2>More news</h2><div class="grid grid--3">{% for p in others %}<article class="card"><h3>{{ p.title }}</h3><p>{{ p.excerpt|truncatewords:18 }}</p><a class="link-arrow" href="{{ p.get_absolute_url }}">Read More →</a></article>{% endfor %}</div></div></section>
+{% endblock %}

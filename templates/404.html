@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Page not found — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Page not found (404)</h1><p class="lead">The page you asked for does not exist or was moved.</p></div></section>
+<section class="section"><div class="container"><a class="btn btn--primary" href="{% url 'core:home' %}">Back to Home →</a></div></section>
+{% endblock %}

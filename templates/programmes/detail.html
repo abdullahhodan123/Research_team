@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ programme.name }} — Programmes — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+<p><span class="badge badge--teal">{{ programme.get_kind_display }}</span></p>
+<h1>{{ programme.name }}</h1><p class="lead">{{ programme.description }}</p></div></section>
+<section class="section"><div class="container split" style="align-items:start">
+<div>
+  <h2>Details</h2>
+  <ul class="check-list">
+    <li><strong>Type:</strong> {{ programme.get_kind_display }}</li>
+    {% if programme.duration %}<li><strong>Duration:</strong> {{ programme.duration }}</li>{% endif %}
+    <li><strong>Fee:</strong> {% if programme.fee_bdt %}৳{{ programme.fee_bdt }}{% else %}To be confirmed — ask the team{% endif %}</li>
+  </ul>
+  <p class="sample-note" style="margin-top:2rem">Sample placeholder programme — replace with the real programme details before launch.</p>
+  <p><a class="link-arrow" href="{% url 'programmes:list' %}">← All Programmes</a> · <a class="link-arrow" href="{% url 'courses:list' %}">Browse Courses →</a></p>
+</div>
+<aside>
+  <div class="card">
+    <h3>Apply Now</h3>
+    <p class="card__meta">No account needed — apply and the team will contact you.</p>
+    <form method="post" action="{{ programme.get_absolute_url }}">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form__field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="form__error">{{ field.errors|striptags }}</p>{% endif %}</div>
+      {% endfor %}
+      <button type="submit" class="btn btn--primary btn--lg">Apply Now</button>
+    </form>
+    <p class="card__meta" style="margin-top:1rem">At most 5 applications per hour from one address, to limit spam.</p>
+  </div>
+</aside>
+</div></section>
+{% endblock %}

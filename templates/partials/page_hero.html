@@ -1,0 +1,7 @@
+{% if page_hero %}
+<section class="page-hero"><div class="container">
+  {% if page_hero.label %}<p class="hero__label">{{ page_hero.label }}</p>{% endif %}
+  <h1>{{ page_hero.title }}</h1>
+  {% if page_hero.subtitle %}<p class="lead">{{ page_hero.subtitle }}</p>{% endif %}
+</div></section>
+{% endif %}

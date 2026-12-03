@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Programmes — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container">
+{% for label, items in groups %}
+<h2 style="margin-top:2rem">{{ label }}</h2>
+<div class="grid grid--3">
+{% for p in items %}
+<article class="card reveal">
+  <p><span class="badge badge--teal">{{ label }}</span></p>
+  <h3>{{ p.name }}</h3><p>{{ p.description|truncatewords:22 }}</p>
+  <p class="course-meta"><span>{% if p.duration %}⏱ {{ p.duration }}{% endif %}</span><span>{% if p.fee_bdt %}৳{{ p.fee_bdt }}{% else %}Fee to be confirmed{% endif %}</span></p>
+  <a class="btn btn--primary" href="{{ p.get_absolute_url }}">View Programme →</a>
+</article>
+{% endfor %}
+</div>
+{% empty %}<p>No programmes published yet.</p>{% endfor %}
+<p class="sample-note" style="margin-top:1.5rem">Sample placeholder programmes. Apply from a programme page — no account needed.</p>
+</div></section>
+{% endblock %}

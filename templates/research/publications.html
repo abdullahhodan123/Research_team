@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Publications — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container">
+<form method="get" class="filter-bar">
+  <div class="form__field"><label for="year">Year</label><select name="year" id="year"><option value="">All years</option>{% for y in years %}<option value="{{ y }}" {% if selected_year == y|stringformat:"s" %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+  <div class="form__field"><label for="type">Type</label><select name="type" id="type"><option value="">All types</option><option value="journal" {% if selected_type == "journal" %}selected{% endif %}>Journal article</option><option value="conference" {% if selected_type == "conference" %}selected{% endif %}>Conference paper</option><option value="preprint" {% if selected_type == "preprint" %}selected{% endif %}>Preprint</option></select></div>
+  <button type="submit" class="btn btn--primary">Filter</button>
+</form>
+<ul class="link-list link-list--separated">
+{% for pub in publications %}<li><strong>{{ pub.title }}</strong><br><span class="card__meta">{{ pub.authors }} · {{ pub.journal }}, {{ pub.year }} · {{ pub.get_pub_type_display }}</span>{% if pub.doi_url %}<br><a href="{{ pub.doi_url }}" target="_blank" rel="noopener">DOI: {{ pub.doi }} ↗</a>{% endif %}{% if pub.abstract %}<br>{{ pub.abstract|truncatewords:30 }}{% endif %}</li>{% empty %}<li>No publications match this filter.</li>{% endfor %}
+</ul></div></section>
+{% endblock %}

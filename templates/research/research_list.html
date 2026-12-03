@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Research — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container">
+<form method="get" class="filter-bar">
+  <div class="form__field"><label for="area">Research area</label><select name="area" id="area"><option value="">All areas</option>{% for a in areas %}<option value="{{ a.slug }}" {% if a.slug == selected_area %}selected{% endif %}>{{ a.name }}</option>{% endfor %}</select></div>
+  <div class="form__field"><label for="status">Status</label><select name="status" id="status"><option value="">All</option><option value="ongoing" {% if selected_status == "ongoing" %}selected{% endif %}>Ongoing</option><option value="completed" {% if selected_status == "completed" %}selected{% endif %}>Completed</option></select></div>
+  <button type="submit" class="btn btn--primary">Filter</button>
+</form>
+<div class="grid grid--3">
+{% for p in projects %}<article class="card reveal"><p><span class="badge">{{ p.get_status_display }}</span> {% if p.area %}<span class="badge badge--mint">{{ p.area.name }}</span>{% endif %}</p><h3>{{ p.title }}</h3><p>{{ p.summary|truncatewords:25 }}</p><p class="card__meta">{% if p.lead %}Lead: {{ p.lead.name }} · {% endif %}{% if p.year %}{{ p.year }}{% endif %}</p><a class="link-arrow" href="{{ p.get_absolute_url }}">View Project →</a></article>{% empty %}<p>No projects match this filter.</p>{% endfor %}
+</div></div></section>
+{% endblock %}

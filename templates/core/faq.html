@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}FAQ — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container narrow">
+{% for item in faqs %}<details class="faq__item"><summary>{{ item.question }}</summary><p style="margin-top:.5rem">{{ item.answer }}</p></details>{% empty %}<p>No FAQs yet.</p>{% endfor %}
+<p style="margin-top:1.5rem">Still stuck? <a href="{% url 'core:contact' %}">Contact us</a>.</p>
+</div></section>
+{% endblock %}

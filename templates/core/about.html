@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}About — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section section--light"><div class="container split reveal">
+  <div><p class="eyebrow">Our Mission</p><h2>{{ site_settings.mission_title }}</h2><p>{{ site_settings.mission_text }}</p></div>
+  <div><p class="eyebrow">Our Vision</p><h2>{{ site_settings.vision_title }}</h2><p>{{ site_settings.vision_text }}</p></div>
+</div></section>
+<section class="section"><div class="container"><p class="eyebrow">Our Values</p><h2>How we work</h2>
+<div class="grid grid--4">{% for card in site_settings.value_cards %}<article class="card reveal"><h3>{{ card.title }}</h3><p>{{ card.text }}</p></article>{% endfor %}</div></div></section>
+{% if lead %}
+<section class="section section--light"><div class="container"><p class="eyebrow">Team Lead</p>
+<div class="card founder-card reveal">{% if lead.photo %}<img src="{{ lead.photo.url }}" alt="{{ lead.name }}" class="avatar avatar--lg">{% else %}<div class="avatar avatar--lg">{{ lead.initials }}</div>{% endif %}<h2 style="color:#fff">{{ lead.name }}</h2><p style="color:#D8DDD3">{{ lead.role }} · {{ lead.expertise }}</p><p class="quote" style="color:#fff">{{ lead.bio }}</p></div></div></section>
+{% endif %}
+<section class="section"><div class="container"><p class="eyebrow">Team</p><h2>Meet the team</h2>
+<div class="grid grid--3">{% for m in team %}<article class="card reveal text-center">{% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" class="avatar" style="margin:0 auto 1rem;object-fit:cover">{% else %}<div class="avatar" style="margin:0 auto 1rem">{{ m.initials }}</div>{% endif %}<h3>{{ m.name }}</h3><p class="card__meta">{{ m.role }}</p><p>{{ m.expertise }}</p><p>{{ m.bio|truncatewords:25 }}</p></article>{% empty %}<p>No team members yet.</p>{% endfor %}</div>
+<p style="margin-top:1.5rem"><a class="btn btn--outline" href="{% url 'research:team' %}">Full Team Page →</a></p></div></section>
+{% endblock %}

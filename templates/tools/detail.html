@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.name }} — Tools — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+<p><span class="badge badge--teal">{{ tool.category|default:"Tool" }}</span> {% if tool.version %}<span class="badge badge--mint">v{{ tool.version }}</span>{% endif %} <span class="badge badge--navy">{{ tool.get_status_display }}</span></p>
+<h1>{{ tool.name }}</h1><p class="lead">{{ tool.description }}</p></div></section>
+<section class="section"><div class="container split" style="align-items:start">
+<div>
+  {% if tool.feature_items %}<h2>Features</h2><ul class="check-list">{% for f in tool.feature_items %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+  {% if tool.platform %}<h2 style="margin-top:2rem">Platform</h2><p>{{ tool.platform }}</p>{% endif %}
+  {% if tool.how_to %}<h2 style="margin-top:2rem">How to Get It</h2><p>{{ tool.how_to }}</p>{% endif %}
+  {% if tool.status == "sample-download" %}
+  <p class="sample-note" style="margin-top:2rem"><strong>Sample download note:</strong> this is a sample tool entry. There is no real file to download here — request access below and the team will share the real tool.</p>
+  {% endif %}
+  <p class="sample-note" style="margin-top:1rem">Sample placeholder tool — replace with the real tool details before launch.</p>
+</div>
+<aside>
+  <div class="card">
+    <h3>Request Access</h3>
+    <p class="card__meta">No account needed — request access and the team will contact you.</p>
+    <form method="post" action="{{ tool.get_absolute_url }}">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form__field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="form__error">{{ field.errors|striptags }}</p>{% endif %}</div>
+      {% endfor %}
+      <button type="submit" class="btn btn--primary btn--lg">Request Access</button>
+    </form>
+    <p class="card__meta" style="margin-top:1rem">At most 5 access requests per hour from one address, to limit spam.</p>
+  </div>
+</aside>
+</div></section>
+{% endblock %}

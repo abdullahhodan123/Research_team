@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} — Closed — Careers{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>{{ job.title }}</h1><p class="lead">This opening is closed.</p></div></section>
+<section class="section"><div class="container narrow">
+<div class="card"><h2>Applications are closed</h2><p>This position (deadline {{ job.deadline|date:"j F Y" }}) is no longer open. Please see our <a href="{% url 'careers:list' %}">current openings</a>.</p><p><a class="btn btn--primary" href="{% url 'careers:list' %}">View Open Positions →</a></p></div>
+</div></section>
+{% endblock %}

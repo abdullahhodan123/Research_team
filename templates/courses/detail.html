@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ course.name }} — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+<p><span class="badge badge--teal">{{ course.get_course_type_display }}</span> <span class="badge badge--mint">{{ course.get_level_display }}</span> <span class="badge badge--navy">{{ course.language }}</span></p>
+<h1>{{ course.name }}</h1><p class="lead">{{ course.description }}</p></div></section>
+<section class="section"><div class="container split" style="align-items:start">
+<div>
+  <h2>What you'll learn</h2>
+  <ul class="check-list">{% for item in course.learn_items %}<li>{{ item }}</li>{% empty %}<li>See the curriculum below.</li>{% endfor %}</ul>
+  <h2 style="margin-top:2rem">Requirements</h2>
+  <ul class="check-list">{% for item in course.requirement_items %}<li>{{ item }}</li>{% empty %}<li>None — open to everyone.</li>{% endfor %}</ul>
+  <h2 style="margin-top:2rem">Curriculum</h2>
+  {% for m in modules %}
+  <div class="module"><div><strong>Module {{ m.order }} — {{ m.title }}</strong><br><span class="card__meta">{{ m.summary }}</span></div><span class="card__meta">{{ m.lessons_count }} lessons · {{ m.videos_count }} videos · {{ m.duration_minutes }} min</span></div>
+  {% empty %}<p>Curriculum coming soon.</p>{% endfor %}
+  {% if course.instructor %}
+  <h2 style="margin-top:2rem">Instructor</h2>
+  <div class="card"><div class="avatar">{{ course.instructor.initials }}</div><h3>{{ course.instructor.name }}</h3><p class="card__meta">{{ course.instructor.role }} · {{ course.instructor.expertise }}</p><p>{{ course.instructor.bio }}</p></div>
+  {% endif %}
+</div>
+<aside>
+  <div class="card course-card">
+    <p class="price">৳{{ course.price_bdt }}</p>
+    <p class="course-meta"><span>⏱ {{ course.duration_weeks }} weeks · {{ course.duration_hours }} hours</span></p>
+    <p class="course-meta"><span>🎬 {{ course.total_videos }} videos</span><span>📚 {{ course.total_lessons }} lessons</span></p>
+    <p class="course-meta"><span>🪑 {{ course.seats_left }} of {{ course.seats }} seats left</span><span>🌐 {{ course.language }}</span></p>
+    {% if course.is_full %}
+      <p><span class="badge badge--amber">Course full</span></p>
+    {% else %}
+      <h3 style="margin-top:1rem">Request enrollment</h3>
+      <p class="card__meta">No account needed — fill in your details and the team will contact you.</p>
+      <form method="post" action="{{ course.get_absolute_url }}">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<p class="form__error">{{ form.non_field_errors }}</p>{% endif %}
+        <div class="form__field"><label for="id_name">Full name</label>{{ form.name }}{% if form.name.errors %}<p class="form__error">{{ form.name.errors }}</p>{% endif %}</div>
+        <div class="form__field"><label for="id_email">Email</label>{{ form.email }}{% if form.email.errors %}<p class="form__error">{{ form.email.errors }}</p>{% endif %}</div>
+        <div class="form__field"><label for="id_phone">Phone</label>{{ form.phone }}{% if form.phone.errors %}<p class="form__error">{{ form.phone.errors }}</p>{% endif %}</div>
+        <div class="form__field"><label for="id_note">Note (optional)</label>{{ form.note }}{% if form.note.errors %}<p class="form__error">{{ form.note.errors }}</p>{% endif %}</div>
+        <button type="submit" class="btn btn--primary btn--lg">Request Enrollment</button>
+      </form>
+    {% endif %}
+    <p class="card__meta" style="margin-top:1rem">Payment is manual/offline. Your request is <strong>Pending</strong> until the team confirms it after payment. No online payment is taken here.</p>
+  </div>
+</aside>
+</div></section>
+{% endblock %}

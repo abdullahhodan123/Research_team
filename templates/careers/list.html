@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Careers — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container">
+{% if jobs %}
+<div class="grid grid--3">
+{% for j in jobs %}
+<article class="card reveal">
+  <p><span class="badge badge--teal">{{ j.job_type }}</span> <span class="badge badge--mint">Sample opening</span></p>
+  <h3>{{ j.title }}</h3>
+  <p>{{ j.description|truncatewords:22 }}</p>
+  <p class="course-meta"><span>📍 {{ j.location }}</span><span>👥 {{ j.vacancy }} vacanc{{ j.vacancy|pluralize:"y,ies" }}</span><span>⏰ Deadline {{ j.deadline|date:"j M Y" }}</span></p>
+  <a class="btn btn--primary" href="{{ j.get_absolute_url }}">View &amp; Apply →</a>
+</article>
+{% endfor %}
+</div>
+{% else %}
+<div class="card"><h2>No open positions right now</h2><p>There are no open positions at the moment. Please check back later, or <a href="{% url 'core:contact' %}">contact the team</a> to express interest.</p></div>
+{% endif %}
+<p class="sample-note" style="margin-top:1.5rem">Sample placeholder openings with future deadlines. Expired postings are never shown as live.</p>
+</div></section>
+{% endblock %}

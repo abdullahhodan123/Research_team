@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container narrow">
+<h2>What we collect</h2><p>When you send an enrollment request, we store your name, email, phone and the course you asked for, plus its status. Contact-form messages are stored so the team can reply. There are no user accounts on this site.</p>
+<h2>What we do not do</h2><p>We do not sell your data. Enrollment requests and contact messages are visible only to the site admin in the admin panel — never to other visitors.</p>
+<h2>Access and deletion</h2><p>You can ask for your enrollment request or message to be deleted by contacting the team. Form submissions are rate-limited to protect the site from abuse.</p>
+<h2>Contact</h2><p>Questions about privacy: use the <a href="{% url 'core:contact' %}">contact form</a>.</p>
+</div></section>
+{% endblock %}

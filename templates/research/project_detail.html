@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p><span class="badge">{{ project.get_status_display }}</span> {% if project.area %}<span class="badge badge--mint">{{ project.area.name }}</span>{% endif %}</p><h1>{{ project.title }}</h1><p class="lead">{{ project.summary }}</p></div></section>
+<section class="section"><div class="container narrow">
+<p class="card__meta">{% if project.lead %}Lead: {{ project.lead.name }} · {% endif %}{% if project.year %}Year: {{ project.year }}{% endif %}</p>
+<p>{{ project.description|linebreaks }}</p>
+<p><a class="link-arrow" href="{% url 'research:areas' %}">← All Research</a></p></div></section>
+<section class="section section--light"><div class="container"><h2>Other projects</h2><div class="grid grid--3">{% for p in others %}<article class="card"><h3>{{ p.title }}</h3><p>{{ p.summary|truncatewords:18 }}</p><a class="link-arrow" href="{{ p.get_absolute_url }}">View →</a></article>{% endfor %}</div></div></section>
+{% endblock %}

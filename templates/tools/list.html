@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Tools — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container">
+<div class="grid grid--3">
+{% for t in tools %}
+<article class="card reveal">
+  <p><span class="badge badge--teal">{{ t.category|default:"Tool" }}</span> {% if t.version %}<span class="badge badge--mint">v{{ t.version }}</span>{% endif %}</p>
+  <h3>{{ t.name }}</h3><p>{{ t.description|truncatewords:25 }}</p>
+  <p class="card__meta">{{ t.platform }}</p>
+  <a class="btn btn--primary" href="{{ t.get_absolute_url }}">View Tool →</a>
+</article>
+{% empty %}<p>No tools published yet.</p>{% endfor %}
+</div>
+<p class="sample-note" style="margin-top:1.5rem">Sample placeholder tools. Download links are never faked — a tool either notes that it is a sample or offers a request-access form.</p>
+</div></section>
+{% endblock %}

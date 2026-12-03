@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ branch.name }} — Branches — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p><span class="badge badge--teal">{{ branch.city }}</span></p><h1>{{ branch.name }}</h1><p class="lead">{{ branch.address }}</p></div></section>
+<section class="section"><div class="container">
+<div class="card narrow">
+  <h2>Branch details</h2>
+  <ul class="check-list">
+    <li><strong>City:</strong> {{ branch.city }}</li>
+    <li><strong>Address:</strong> {{ branch.address }}</li>
+    {% if branch.phone %}<li><strong>Phone:</strong> {{ branch.phone }}</li>{% endif %}
+    {% if branch.email %}<li><strong>Email:</strong> {{ branch.email }}</li>{% endif %}
+    {% if branch.hours %}<li><strong>Hours:</strong> {{ branch.hours }}</li>{% endif %}
+  </ul>
+  <p class="sample-note">Sample placeholder address — replace with the real branch address before launch.</p>
+  <p><a class="btn btn--primary" href="{% url 'core:contact' %}">Contact Us →</a></p>
+</div>
+{% if others %}<h2 style="margin-top:2rem">Other branches</h2><div class="grid grid--2">{% for b in others %}<article class="card"><h3>{{ b.name }}</h3><p>{{ b.city }} — {{ b.address|truncatewords:12 }}</p><a class="link-arrow" href="{{ b.get_absolute_url }}">View Branch →</a></article>{% endfor %}</div>{% endif %}
+</div></section>
+{% endblock %}

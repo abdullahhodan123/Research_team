@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Branches — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container">
+<div class="grid grid--2">
+{% for b in branches %}
+<article class="card reveal">
+  <p><span class="badge badge--teal">{{ b.city }}</span></p>
+  <h3>{{ b.name }}</h3><p>{{ b.address }}</p>
+  <p class="course-meta"><span>{% if b.hours %}🕘 {{ b.hours }}{% endif %}</span><span>{% if b.email %}✉️ {{ b.email }}{% endif %}</span></p>
+  <a class="btn btn--primary" href="{{ b.get_absolute_url }}">View Branch →</a>
+</article>
+{% empty %}<p>No branches listed yet.</p>{% endfor %}
+</div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} — Careers — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+<p><span class="badge badge--teal">{{ job.job_type }}</span> <span class="badge badge--mint">Sample opening</span></p>
+<h1>{{ job.title }}</h1><p class="lead">{{ job.description }}</p></div></section>
+<section class="section"><div class="container split" style="align-items:start">
+<div>
+  <h2>Details</h2>
+  <ul class="check-list">
+    {% if job.department %}<li><strong>Department:</strong> {{ job.department }}</li>{% endif %}
+    {% if job.location %}<li><strong>Location:</strong> {{ job.location }}</li>{% endif %}
+    <li><strong>Type:</strong> {{ job.job_type }}</li>
+    <li><strong>Vacancies:</strong> {{ job.vacancy }}</li>
+    <li><strong>Deadline:</strong> {{ job.deadline|date:"j F Y" }}</li>
+  </ul>
+  {% if job.requirement_items %}<h2 style="margin-top:2rem">Requirements</h2><ul class="check-list">{% for r in job.requirement_items %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+  <p class="sample-note" style="margin-top:2rem">Sample placeholder opening — replace with a real posting before launch.</p>
+</div>
+<aside>
+  <div class="card">
+    <h3>Apply for this Role</h3>
+    <p class="card__meta">No account needed — apply and the team will contact shortlisted candidates.</p>
+    <form method="post" action="{{ job.get_absolute_url }}">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form__field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="form__error">{{ field.errors|striptags }}</p>{% endif %}</div>
+      {% endfor %}
+      <button type="submit" class="btn btn--primary btn--lg">Apply Now</button>
+    </form>
+    <p class="card__meta" style="margin-top:1rem">At most 5 applications per hour from one address, to limit spam.</p>
+  </div>
+</aside>
+</div></section>
+{% endblock %}

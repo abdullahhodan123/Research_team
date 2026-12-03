@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <canvas id="dnaCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <p class="hero__label">{{ site_settings.hero_label }}</p>
+    <h1>{{ site_settings.hero_title|linebreaksbr }}</h1>
+    <p class="hero__sub">{{ site_settings.hero_subtitle }}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary btn--lg" href="{{ site_settings.hero_primary_button_url }}">{{ site_settings.hero_primary_button_text }}</a>
+      <a class="btn btn--outline-light btn--lg" href="{{ site_settings.hero_secondary_button_url }}">{{ site_settings.hero_secondary_button_text }}</a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true">Scroll ↓</div>
+</section>
+
+<section class="stats" aria-label="Key statistics">
+  <div class="container stats__grid">
+    {% for stat in stats %}
+    <div class="stat reveal"><span class="stat__value"><span class="counter" data-target="{{ stat.value }}">0</span>{{ stat.suffix }}</span><span class="stat__label">{{ stat.label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if lead %}
+<section class="section section--light">
+  <div class="container">
+    <div class="card founder-card reveal">
+      <p class="quote">“{{ site_settings.lead_quote }}”</p>
+      <div style="display:flex;align-items:center;gap:1rem;margin-top:1.5rem">
+        {% if lead.photo %}<img src="{{ lead.photo.url }}" alt="{{ lead.name }}" class="avatar avatar--xl" style="margin:0">{% else %}<div class="avatar avatar--xl" style="margin:0">{{ lead.initials }}</div>{% endif %}
+        <div><h3 style="color:#fff;margin:0">{{ lead.name }}</h3><p style="color:#D8DDD3;margin:0">{{ lead.role }}</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container split reveal">
+    <div aria-hidden="true">{% if site_settings.discover_image %}<img src="{{ site_settings.discover_image.url }}" alt="" class="discover-image">{% else %}<div class="dna-visual"><span class="dna-visual__strand"></span><span class="dna-visual__base">A</span><span class="dna-visual__base">T</span><span class="dna-visual__base">G</span><span class="dna-visual__base">C</span></div>{% endif %}</div>
+    <div>
+      <p class="eyebrow">{{ site_settings.discover_eyebrow }}</p>
+      <h2>{{ site_settings.discover_title }}</h2>
+      <p>{{ site_settings.discover_text }}</p>
+      <p><strong>Our mission:</strong> {{ site_settings.mission_text }}</p>
+      <p><strong>Our vision:</strong> {{ site_settings.vision_text }}</p>
+      <a class="btn btn--outline" href="{% url 'core:about' %}">Discover Who We Are →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light" id="watch">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.watch_eyebrow }}</p><h2>{{ site_settings.video_section_title }}</h2></div></div>
+    <p class="lead">{{ site_settings.video_section_text }}</p>
+    <div class="split reveal">
+      <div>
+        <div class="video-wrap">
+          <iframe src="{{ site_settings.hero_video_url }}" title="Research team introduction video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">{{ site_settings.video_side_title }}</p>
+        <p>{{ site_settings.video_side_text }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.ecosystem_eyebrow }}</p><h2>{{ site_settings.ecosystem_title }}</h2></div></div>
+    <p class="lead">{{ site_settings.ecosystem_text }}</p>
+    <div class="grid grid--3">
+      {% for card in site_settings.ecosystem_cards %}
+      <article class="card reveal">{% if card.icon %}<p class="card__icon">{{ card.icon }}</p>{% endif %}<h3>{{ card.title }}</h3><p>{{ card.text }}</p></article>
+      {% endfor %}
+    </div>
+    <div class="grid grid--3" style="margin-top:1.5rem">
+      {% for card in site_settings.capability_cards %}
+      <article class="card reveal">{% if card.tag %}<p class="card__tag">{{ card.tag }}</p>{% endif %}<h3>{{ card.title }}</h3><p>{{ card.text }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.research_eyebrow }}</p><h2>{{ site_settings.research_section_title }}</h2></div><a class="btn btn--outline" href="{% url 'research:areas' %}">All Research →</a></div>
+    <div class="grid grid--4">
+      {% for area in areas %}<article class="card reveal"><p class="card__icon">{{ area.icon }}</p><h3>{{ area.name }}</h3><p>{{ area.description }}</p></article>{% empty %}<p>No research areas yet.</p>{% endfor %}
+    </div>
+    {% if featured_projects %}
+    <div class="grid grid--3" style="margin-top:1.5rem">
+      {% for p in featured_projects %}<article class="card reveal"><p><span class="badge">{{ p.get_status_display }}</span> {% if p.area %}<span class="badge badge--mint">{{ p.area.name }}</span>{% endif %}</p><h3>{{ p.title }}</h3><p>{{ p.summary|truncatewords:20 }}</p><a class="link-arrow" href="{{ p.get_absolute_url }}">View Project →</a></article>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--light" id="courses">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.courses_eyebrow }}</p><h2>{{ site_settings.courses_section_title }}</h2></div><a class="btn btn--outline" href="{% url 'courses:list' %}">All Courses →</a></div>
+    <p class="lead">{{ site_settings.courses_section_subtitle }}</p>
+    <div class="grid grid--3">
+      {% for course in featured_courses %}
+      <article class="card reveal course-card">
+        <p><span class="badge badge--teal">{{ course.get_course_type_display }}</span> <span class="badge badge--mint">{{ course.get_level_display }}</span></p>
+        <h3>{{ course.name }}</h3><p>{{ course.description|truncatewords:20 }}</p>
+        <p class="price">৳{{ course.price_bdt }}</p>
+        <p class="course-meta"><span>⏱ {{ course.duration_weeks }} weeks · {{ course.duration_hours }} hrs</span><span>🎬 {{ course.total_videos }} videos</span><span>📚 {{ course.total_lessons }} lessons</span></p>
+        <p class="course-meta"><span>👤 {% if course.instructor %}{{ course.instructor.name }}{% else %}Team{% endif %}</span><span>🪑 {{ course.seats_left }} seats left</span></p>
+        <a class="btn btn--primary" href="{{ course.get_absolute_url }}">View Course →</a>
+      </article>
+      {% empty %}<p>No courses published yet.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.programmes_eyebrow }}</p><h2>{{ site_settings.programmes_section_title }}</h2></div></div>
+    <div class="grid grid--4">
+      {% for card in site_settings.programme_cards %}
+      <article class="card reveal"><h3>{{ card.title }}</h3><p>{{ card.text }}</p>{% if card.url %}<a class="link-arrow" href="{{ card.url }}">{{ card.link_label }}</a>{% endif %}</article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--light">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.publications_eyebrow }}</p><h2>{{ site_settings.publications_section_title }}</h2></div><a class="btn btn--outline" href="{% url 'research:publications' %}">All Publications →</a></div>
+    <ul class="link-list">
+      {% for pub in latest_publications %}<li><a href="{% url 'research:publications' %}">{{ pub.title }}</a><br><span class="card__meta">{{ pub.authors }} · {{ pub.journal }}, {{ pub.year }}</span></li>{% empty %}<li>No publications yet.</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.team_eyebrow }}</p><h2>{{ site_settings.team_section_title }}</h2></div><a class="btn btn--outline" href="{% url 'research:team' %}">All Members →</a></div>
+    <p class="lead">{{ site_settings.team_section_subtitle }}</p>
+    <div class="grid grid--4">
+      {% for m in team %}<article class="card reveal text-center">{% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" class="avatar" style="margin:0 auto 1rem;object-fit:cover">{% else %}<div class="avatar" style="margin:0 auto 1rem">{{ m.initials }}</div>{% endif %}<h3>{{ m.name }}</h3><p class="card__meta">{{ m.role }}</p><p>{{ m.expertise }}</p></article>{% empty %}<p>No team members yet.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--light">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.testimonials_eyebrow }}</p><h2>{{ site_settings.testimonials_section_title }}</h2></div></div>
+    <p class="lead">{{ site_settings.testimonials_intro }}</p>
+    <div class="slider" id="testimonialSlider">
+      {% for t in site_settings.testimonials.all %}
+      <div class="testimonial{% if forloop.first %} active{% endif %}"><p class="stars">{{ t.stars }}</p><p>“{{ t.quote }}”</p><footer>{{ t.author }}</footer></div>
+      {% empty %}<p class="testimonial active">No testimonials yet.</p>{% endfor %}
+    </div>
+    <div class="slider__controls"><button id="sliderPrev" aria-label="Previous testimonial">←</button><button id="sliderNext" aria-label="Next testimonial">→</button></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div><p class="eyebrow">{{ site_settings.news_eyebrow }}</p><h2>{{ site_settings.news_section_title }}</h2></div><a class="btn btn--outline" href="{% url 'core:news_list' %}">All News →</a></div>
+    <div class="grid grid--3">
+      {% for post in latest_news %}<article class="card reveal"><p class="card__tag">{{ post.published_at|date:"j M Y" }}</p><h3>{{ post.title }}</h3><p>{{ post.excerpt|truncatewords:20 }}</p><a class="link-arrow" href="{{ post.get_absolute_url }}">Read More →</a></article>{% empty %}<p>No news yet.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner"><div class="container cta-banner__inner"><h2>{{ site_settings.join_title }}</h2><p>{{ site_settings.join_text }}</p><div class="btn-row"><a class="btn btn--primary btn--lg" href="{% url 'courses:list' %}">Browse Courses →</a><a class="btn btn--outline-light btn--lg" href="{% url 'core:contact' %}">Contact Us</a></div></div></section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }} — Services — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+<p><span class="badge badge--teal">{% if service.category %}{{ service.category.name }}{% else %}Service{% endif %}</span></p>
+<h1>{{ service.name }}</h1><p class="lead">{{ service.short_description }}</p></div></section>
+<section class="section"><div class="container split" style="align-items:start">
+<div>
+  <h2>Overview</h2><p>{{ service.description }}</p>
+  {% if service.feature_items %}<h2 style="margin-top:2rem">Key Features</h2><ul class="check-list">{% for f in service.feature_items %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+  {% if service.workflow_items %}<h2 style="margin-top:2rem">How It Works</h2><ol class="steps">{% for w in service.workflow_items %}<li><strong>Step {{ forloop.counter }}</strong><span>{{ w }}</span></li>{% endfor %}</ol>{% endif %}
+  {% if service.tools_items %}<h2 style="margin-top:2rem">Tools Used</h2><p>{% for t in service.tools_items %}<span class="badge badge--navy">{{ t }}</span> {% endfor %}</p>{% endif %}
+  {% if service.deliverable_items %}<h2 style="margin-top:2rem">What You Receive</h2><ul class="check-list">{% for d in service.deliverable_items %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+  {% if service.faq_items %}<h2 style="margin-top:2rem">Frequently Asked Questions</h2>{% for q,a in service.faq_items %}<details class="faq__item"><summary>{{ q }}</summary><p style="margin-top:.5rem">{{ a }}</p></details>{% endfor %}{% endif %}
+  <p class="sample-note" style="margin-top:2rem">Sample placeholder service — replace with the real service details before launch.</p>
+</div>
+<aside>
+  <div class="card">
+    <h3>Request a Quote</h3>
+    <p class="card__meta">No account needed — tell us about your project and the team will reply with a quote.</p>
+    <form method="post" action="{{ service.get_absolute_url }}">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="form__field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="form__error">{{ field.errors|striptags }}</p>{% endif %}</div>
+      {% endfor %}
+      <button type="submit" class="btn btn--primary btn--lg">Request a Quote</button>
+    </form>
+    <p class="card__meta" style="margin-top:1rem">At most 5 quote requests per hour from one address, to limit spam.</p>
+    <p><a class="btn btn--outline" href="{% url 'services:list' %}">Explore Features →</a></p>
+  </div>
+</aside>
+</div></section>
+{% endblock %}

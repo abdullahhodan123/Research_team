@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Services — {{ site_settings.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" %}
+<section class="section"><div class="container">
+<form method="get" class="filter-bar">
+  <div class="form__field"><label for="q">Search services</label><input type="search" name="q" id="q" value="{{ q }}" placeholder="Search by name…"></div>
+  <div class="form__field"><label for="category">Category</label><select name="category" id="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.slug }}" {% if selected_category == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+  <button type="submit" class="btn btn--primary">Search</button>
+</form>
+<div class="grid grid--3">
+{% for s in services %}
+<article class="card reveal">
+  <p><span class="badge badge--teal">{% if s.category %}{{ s.category.name }}{% else %}Service{% endif %}</span></p>
+  <h3>{{ s.name }}</h3><p>{{ s.short_description }}</p>
+  <a class="btn btn--primary" href="{{ s.get_absolute_url }}">View Service →</a>
+</article>
+{% empty %}<p>No services match this search. Try clearing the filters.</p>{% endfor %}
+</div>
+<p class="sample-note" style="margin-top:1.5rem">Sample placeholder services. Request a quote from a service page — the team replies by email.</p>
+</div></section>
+{% endblock %}
